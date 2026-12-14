@@ -1,134 +1,253 @@
 # Prism
 
 <p align="center">
-  <a href="https://prism.sammii.dev"><img src=".github/assets/hero.gif" alt="Prism floating dock — cursor-reactive component library" width="600" /></a>
+  <a href="https://prism.sammii.dev"><img src="./docs/media/hero.gif" alt="Prism home page: toggling switches, dragging a slider and choosing from a select while the colour follows the pointer" width="100%" /></a>
+</p>
+
+<p align="center"><strong>Hand-built React components that answer to you: spring physics, position-mapped colour, and source you can copy and own.</strong></p>
+
+<p align="center">
+  <a href="https://prism.sammii.dev">Live demo</a> ·
+  <a href="https://prism.sammii.dev/components">Components</a> ·
+  <a href="https://prism.sammii.dev/docs/installation">Installation</a> ·
+  <a href="./docs/media/tour.mp4">Video tour (MP4)</a>
 </p>
 
 <p align="center">
-  <a href="https://prism.sammii.dev"><img src="https://img.shields.io/website?url=https%3A%2F%2Fprism.sammii.dev&label=live&up_message=prism.sammii.dev&style=flat-square" alt="live site"/></a>
-  <img src="https://img.shields.io/badge/runtime%20deps-0-blue?style=flat-square" alt="zero runtime deps"/>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT license"/></a>
+  <a href="https://github.com/Sammii-HK/prism/actions/workflows/ci.yml"><img src="https://github.com/Sammii-HK/prism/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/licence-MIT-blue?style=flat-square" alt="MIT licence" /></a>
 </p>
-
-**Cursor-reactive design engineering components.** Spring physics, zero runtime dependencies, one file per component. Every element responds chromatically to pointer position — components glow, borders shift, motion tracks where you are on the page.
-
-→ **Live: [prism.sammii.dev](https://prism.sammii.dev)**
 
 ---
 
-## What this is
+## Gallery
 
-A React component library where nothing is static. Move your cursor and colours shift across the viewport, borders pick up pastel tints from your pointer position, components lift and settle on spring curves. No CSS transitions, no framer-motion, no runtime dependencies at all — every motion system is hand-rolled with `requestAnimationFrame` and spring equations.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://prism.sammii.dev/ai-response"><img src="./docs/media/ai-response.gif" alt="AI response showing tool call steps and then streaming an answer" width="100%" /></a>
+      <br /><strong><a href="https://prism.sammii.dev/ai-response">AI response</a></strong><br />Thinking, tool calls, streamed text and citations, replayed from recorded runs.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://prism.sammii.dev/spring-field"><img src="./docs/media/spring-field.gif" alt="A grid of dots, each on a spring, parting around the pointer and settling back" width="100%" /></a>
+      <br /><strong><a href="https://prism.sammii.dev/spring-field">Spring field</a></strong><br />A grid of springs with stiffness and damping you can tune.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://prism.sammii.dev/sheet"><img src="./docs/media/sheet.gif" alt="Bottom sheet opening, being dragged and flicked closed, then a settings sheet" width="100%" /></a>
+      <br /><strong><a href="https://prism.sammii.dev/sheet">Sheet</a></strong><br />Drag it, let go, and the spring picks up from where you left it.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://prism.sammii.dev/toast"><img src="./docs/media/toast.gif" alt="Toasts stacking in the corner and fanning out on hover" width="100%" /></a>
+      <br /><strong><a href="https://prism.sammii.dev/toast">Toast</a></strong><br />A stack that fans out and pauses its timers on hover.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://prism.sammii.dev/floating-dock"><img src="./docs/media/floating-dock.gif" alt="Floating dock icons lifting and glowing under the pointer" width="100%" /></a>
+      <br /><strong><a href="https://prism.sammii.dev/floating-dock">Floating dock</a></strong><br />Only the icon you point at lifts, and nothing slides out from under you.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://prism.sammii.dev/morph-tabs"><img src="./docs/media/morph-tabs.gif" alt="Tab indicator springing between four tabs" width="100%" /></a>
+      <br /><strong><a href="https://prism.sammii.dev/morph-tabs">Morph tabs</a></strong><br />The active pill morphs its position and width.
+    </td>
+  </tr>
+</table>
 
-Every spring constant, glow and colour range is hand-written and tuned by eye.
+### Applied showcases
 
-## Why it's different
+Three working tools built from the components.
 
-Every component library ships static components. Even "animated" ones use fixed colours and predefined motion. Prism components are alive — they respond to where you are on the page. Move your cursor left: blues and purples. Right: pinks and corals. Every interaction is uniquely coloured by where you triggered it, because a shared `usePointer` hook broadcasts position to every component simultaneously.
+<table>
+  <tr>
+    <td width="33%" valign="top"><a href="https://prism.sammii.dev/showcase/darkroom"><img src="./docs/media/darkroom.gif" alt="Grading a black and white photograph and switching toning presets" width="100%" /></a><br /><strong>Darkroom</strong><br />Grade a photograph: curves, tone and export.</td>
+    <td width="33%" valign="top"><a href="https://prism.sammii.dev/showcase/console"><img src="./docs/media/console.gif" alt="Deploying a build and watching the logs stream" width="100%" /></a><br /><strong>Release console</strong><br />Simulated deploys, live logs and flags.</td>
+    <td width="33%" valign="top"><a href="https://prism.sammii.dev/showcase/synth"><img src="./docs/media/synth.gif" alt="Playing the synth keys and sweeping the filter pad" width="100%" /></a><br /><strong>Synth</strong><br />An eight-voice polysynth for mouse, touch or keys.</td>
+  </tr>
+</table>
 
-| Library     | Animated | Cursor-reactive      | Colour-mapped | Themeable palette |
-|-------------|:--------:|:--------------------:|:-------------:|:-----------------:|
-| shadcn/ui   | no       | no                   | no            | yes (CSS vars)    |
-| Radix       | no       | no                   | no            | no                |
-| Aceternity  | yes      | some                 | no            | no                |
-| Magic UI    | yes      | no                   | no            | no                |
-| React Bits  | yes      | some                 | no            | no                |
-| **Prism**   | **yes**  | **every component**  | **yes**       | **yes**           |
+### One behaviour, three design languages
 
-## Shipped so far
+<a href="https://prism.sammii.dev/expressions"><img src="./docs/media/expressions.gif" alt="The same settings form switching between the Luminous, Reserved and Editorial expressions" width="100%" /></a>
 
-26 components, three applied showcases and an interaction lab. Every demo is a live route on the site.
+## Features
 
-**Components** — [animated-border](https://prism.sammii.dev/animated-border), [async-button](https://prism.sammii.dev/async-button), [avatar](https://prism.sammii.dev/avatar), [command-palette](https://prism.sammii.dev/command-palette), [floating-dock](https://prism.sammii.dev/floating-dock), [focus-trail](https://prism.sammii.dev/focus-trail), [glow-badge](https://prism.sammii.dev/glow-badge), [glow-checkbox](https://prism.sammii.dev/glow-checkbox), [glow-input](https://prism.sammii.dev/glow-input), [glow-select](https://prism.sammii.dev/glow-select), [glow-slider](https://prism.sammii.dev/glow-slider), [glow-textarea](https://prism.sammii.dev/glow-textarea), [hover-reveal](https://prism.sammii.dev/hover-reveal), [icon-button](https://prism.sammii.dev/icon-button), [latency-adapt](https://prism.sammii.dev/latency-adapt), [morph-tabs](https://prism.sammii.dev/morph-tabs), [motion-compare](https://prism.sammii.dev/motion-compare), [progress-bar](https://prism.sammii.dev/progress-bar), [pulse-dot](https://prism.sammii.dev/pulse-dot), [radial-menu](https://prism.sammii.dev/radial-menu), [ripple-button](https://prism.sammii.dev/ripple-button), [skeleton](https://prism.sammii.dev/skeleton), [spotlight-card](https://prism.sammii.dev/spotlight-card), [spring-toggle](https://prism.sammii.dev/spring-toggle), [token-compose](https://prism.sammii.dev/token-compose), [tooltip](https://prism.sammii.dev/tooltip)
+- **31 components and 4 interaction studies**, each with its own demo route.
+- **Hand-written motion.** Springs and `requestAnimationFrame` loops, with no animation library.
+- **Position-mapped colour.** Shared gradient functions turn pointer position into colour.
+- **Light on dependencies.** No animation or UI kit. Components use React, and some use [Lucide](https://lucide.dev) icons.
+- **Accessibility is part of the design.** Component pages describe keyboard and reduced motion behaviour, and Playwright specs cover the overlays, AI response and expressions.
+- **[Expressions](https://prism.sammii.dev/expressions).** One set of props and one behaviour contract, drawn three ways: Luminous, Reserved and Editorial.
+- **X-ray mode.** Press <kbd>Alt</kbd>/<kbd>Option</kbd> + <kbd>X</kbd> on the site to inspect spring traces, hit targets, focus order, roles and contrast.
+- **[Interaction lab](https://prism.sammii.dev/lab).** Experiments that show their own evidence, measured in your browser.
 
-**Showcase** — [darkroom](https://prism.sammii.dev/showcase/darkroom), [release console](https://prism.sammii.dev/showcase/console), [synth](https://prism.sammii.dev/showcase/synth)
+## Quick start
 
-The fun-but-unusable experiments (magnetic button, fluid tooltip, shimmer text, tilt card and the canvas toys) moved to [chaos-components](https://github.com/Sammii-HK/chaos-components).
+### Use a component in your project
+
+Eight components install as editable source through the [shadcn CLI](https://ui.shadcn.com/docs/cli). You need React 18+ and Tailwind CSS 4, and the current styles expect a dark surface.
+
+```sh
+npx shadcn@latest init   # skip if you already have components.json
+npx shadcn@latest add https://prism.sammii.dev/r/prism-async-button.json
+```
+
+Swap `async-button` for any of: `ai-response`, `dialog`, `sheet`, `popover`, `tooltip`, `toast`, `menu`. Files land under your UI directory in `prism/`; keep that folder together, as they use relative imports.
+
+For everything else, copy the source from [`app/lib`](./app/lib), along with the hooks and primitives it imports.
+
+### Run the site locally
+
+CI uses Node 22, and `package.json` pins pnpm 9.
+
+```sh
+git clone https://github.com/Sammii-HK/prism.git
+cd prism
+pnpm install
+pnpm dev      # http://localhost:3000
+```
+
+| Command | What it does |
+| --- | --- |
+| `pnpm build` | Rebuilds the registry, then builds the site |
+| `pnpm start` | Serves the production build |
+| `pnpm lint` | Icon lint and ESLint |
+| `pnpm test` | Node test suites: icons, tokens, lab logic, registry, gallery and discovery |
+| `pnpm exec playwright test` | Browser specs in `tests/` (needs a Playwright Chromium) |
+
+## Usage
+
+These assume the default `@/components/ui` alias after installing through the CLI.
+
+**A button that tells the truth about waiting.** Resolve for success, throw for failure.
+
+```tsx
+"use client";
+import { AsyncButton } from "@/components/ui/prism/components/async-button";
+
+export function SaveButton() {
+  return (
+    <AsyncButton
+      onPress={async () => {
+        const response = await fetch("/api/save", { method: "POST" });
+        if (!response.ok) throw new Error("Could not save");
+      }}
+    />
+  );
+}
+```
+
+**Toasts that do not flash.** Mount `<Toaster />` once, then call `toast` from anywhere. A promise that settles inside 400ms skips the loading state.
+
+```tsx
+"use client";
+import { Toaster, toast } from "@/components/ui/prism/components/toast";
+
+export function Publish({ publish }: { publish: () => Promise<void> }) {
+  return (
+    <>
+      <button
+        onClick={() =>
+          toast.promise(publish(), {
+            loading: "Publishing",
+            success: "Published",
+            error: "Could not publish",
+          })
+        }
+      >
+        Publish
+      </button>
+      <Toaster />
+    </>
+  );
+}
+```
+
+**Stream an AI response.** You supply the stream from your own backend; no provider, model or API key is included. A `StreamSource` takes an `AbortSignal` and returns an async iterable of `text`, `tool_call`, `tool_result`, `error` and `done` events.
+
+```tsx
+"use client";
+import { AIResponse } from "@/components/ui/prism/components/ai-response";
+import { useAssistant, type StreamSource } from "@/components/ui/prism/hooks/assistant";
+
+const source: StreamSource = async function* () {
+  yield { t: 0, type: "text", text: "Hello from your own backend." };
+  yield { t: 1, type: "done" };
+};
+
+export function Answer() {
+  const a = useAssistant();
+  return (
+    <>
+      <button onClick={() => a.start(source)}>Ask</button>
+      <AIResponse
+        phase={a.phase}
+        text={a.text}
+        steps={a.steps}
+        sources={a.sources}
+        stalledS={a.stalledS}
+        error={a.error}
+        onStop={a.stop}
+        onRetry={() => a.start(source)}
+      />
+    </>
+  );
+}
+```
 
 ## The colour system
 
-Position-mapped colour is the core primitive. A shared pointer hook broadcasts smoothed cursor coordinates, and every component samples colour from them through one of a small set of functions:
+Colour comes from a few small functions in [`gradient.ts`](./app/lib/primitives/gradient.ts):
 
 ```ts
-pastelColour(xPc, yPc, time)   // soft pastel RGB, floors at 140
+pastelColour(xPc, yPc, time)   // soft pastel RGB from a position
 cursorColour(xPc, yPc)         // vivid RGB
-colourField(xPc, yPc, time)    // 4-blob ambient background gradient
-colourBlend(xPc, yPc, opacity) // 3-circle vivid blend
-usePointer({ lerp: 0.08 })     // smoothed cursor tracking hook
+colourField(xPc, yPc, time)    // ambient background gradient
+colourBlend(xPc, yPc, opacity) // three-circle blend
 ```
 
-The range is currently the full spectrum. A `PrismProvider` with themeable palettes (ocean, sunset, neon, monochrome, custom) is on the roadmap — see [`COMPONENT-LIBRARY-PLAN.md`](./COMPONENT-LIBRARY-PLAN.md).
-
-## Design principles
-
-1. **Every component reacts to the cursor.** No static elements. Even subtle ones (badge, separator) have micro-reactions.
-2. **Spring physics, not CSS transitions.** `requestAnimationFrame` + hand-rolled spring equations. Overshoot, settle, bounce.
-3. **Zero runtime dependencies.** No framer-motion, no cmdk, no Radix. One file per component, each ~100–300 lines.
-4. **Works without colour.** Every component is fully functional with the reactive colour disabled. Colour is an enhancement layer, not a dependency.
-5. **Records well.** Every component must look striking in a 12-second square screen recording. If it doesn't hook the eye in three seconds, it isn't finished.
-6. **Dark-first.** `#050505` background, luminous pastel accents. The colour is the decoration.
-
-## Architecture
+## Project structure
 
 ```
 app/
-  page.tsx                  Gallery index
-  [slug]/page.tsx           Dynamic component route (explicit componentMap for Turbopack)
-  atoms/page.tsx            All primitives rendered together
+  page.tsx           Home
+  [slug]/            One demo and docs page per component
+  components/        Searchable gallery
+  expressions/       Three design languages, one behaviour contract
+  lab/               Interaction lab
+  showcase/          Darkroom, release console and synth
+  docs/installation/ Install guide
   lib/
-    registry.ts             Component metadata
-    primitives/
-      gradient.ts           colourField, colourBlend, cursorColour, pastelColour
-      cursor-glow.tsx       Lerp-smoothed cursor glow
-      spotlight-card.tsx    Reactive pastel border card
-    hooks/use-pointer.ts    Shared smoothed pointer hook
-    components/<slug>.tsx   Each component, one file, named export + props interface
-  demos/<slug>.tsx          Demo page per component
-  showcase/<name>/          Applied demos built from the components
-scripts/
-  record.ts                 Playwright screen recorder
+    components/      The components, one file each
+    hooks/           Attention, latency, overlay, reduced motion and more
+    primitives/      Colour functions, cursor glow, spotlight card
+    expressions/     Luminous, Reserved and Editorial
+    core/            Shared prop and behaviour contract
+    registry.ts      Component metadata
+  demos/             Demo for each component
+packages/prism-ui/   npm package scaffolding (not published)
+public/r/            Generated shadcn registry payloads
+scripts/             Registry builder, lint, tests and screen recorder
+tests/               Playwright specs
 ```
 
-## Local dev
+To record a component yourself (needs ffmpeg, a Playwright Chromium and the dev server):
 
-```bash
-pnpm install
-pnpm dev                    # http://localhost:3000
-pnpm lint
-pnpm build
-```
-
-Screen record any component:
-
-```bash
+```sh
 npx tsx scripts/record.ts <slug> [duration_seconds]
-# outputs to recordings/<slug>.mp4 — requires ffmpeg
 ```
 
-## NPM package
+Related: the playful, less usable experiments live in [chaos-components](https://github.com/Sammii-HK/chaos-components).
 
-`@sammii/prism-ui` is scaffolding. Distribution will be shadcn-style CLI (`npx @sammii/prism-ui add <component>`) with traditional imports as the secondary path. Tailwind v4 preset, ESM-only, `"sideEffects": false`, zero runtime deps. Copy-paste from the repo for now.
+## Contributing
+
+Issues and pull requests are welcome. Start with [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+## Licence
+
+[MIT](./LICENSE). Copyright (c) 2026 Sammii Kellow.
 
 ## Built by
 
-**Sammii Kellow** — design engineer. London.
-
-- Portfolio: [sammii.dev](https://sammii.dev)
-- X: [@technicalyblond](https://x.com/technicalyblond)
-- GitHub: [Sammii-HK](https://github.com/Sammii-HK)
-
-## License
-
-MIT. Copy, fork, remix.
-
-## Install editable components
-
-Eight components can be copied into a React 18+ / Tailwind CSS 4 project with the shadcn CLI. Their shared hooks and primitives are included under your configured UI directory in `prism/`. Current styles expect a dark surface.
-
-```sh
-npx shadcn@latest add https://prism.sammii.dev/r/prism-ai-response.json
-```
-
-See `/docs/installation` for setup, the full list and usage. The AI response item includes the stream adapter hook, without a provider, model call, credentials or demo recordings.
-
-`npm run registry:build` rebuilds `/r/*.json` from the component sources. `npm run test:registry` detects stale payloads and compiles all installed files together outside the app, checking shared-file consistency and transitive imports.
+**Sammii Kellow**, design engineer in London: [sammii.dev](https://sammii.dev) · [GitHub](https://github.com/Sammii-HK) · [X](https://x.com/technicalyblond)
