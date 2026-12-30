@@ -1,0 +1,23 @@
+# The free Saer check: fails only on new design token or accessibility problems. No account, no secret.
+name: Saer
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: saer-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: Sammii-HK/saer-action@v1.0.0
+        with:
+          base: ${{ github.event_name == 'push' && github.event.before || '' }}
